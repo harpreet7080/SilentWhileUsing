@@ -1,15 +1,30 @@
 <resources>
     <string name="app_name">Silent While Using</string>
-    <string name="subtitle">Keeps your phone completely silent while the screen is on, and for 10 minutes after turning the screen off.</string>
+    <string name="subtitle">Automatically silence your phone while using it and during your scheduled quiet hours.</string>
     <string name="dnd_permission_label">Do Not Disturb Access</string>
-    <string name="alarm_permission_label">Exact 10-Minute Timer Access</string>
+    <string name="alarm_permission_label">Exact Timer Access</string>
     <string name="grant_button">Grant</string>
     <string name="granted_text">Granted</string>
     <string name="missing_text">Required</string>
-    <string name="toggle_service">Enable Auto-Silence</string>
-    <string name="status_active">Active: Silent while using, rings 10 min after screen off.</string>
-    <string name="status_inactive">Inactive: Grant permissions and enable to start.</string>
+
+    <string name="toggle_service">Silent While Using</string>
+    <string name="delay_label_format">Ring after screen off: %1$d min</string>
+    <string name="preset_5m">5m</string>
+    <string name="preset_10m">10m</string>
+    <string name="preset_15m">15m</string>
+    <string name="preset_30m">30m</string>
+
+    <string name="toggle_schedule">Scheduled Quiet Hours</string>
+    <string name="schedule_desc">Keep phone completely silent between these times every day.</string>
+    <string name="schedule_start_label">Silent From</string>
+    <string name="schedule_end_label">Ring Again At</string>
+
+    <string name="status_active_format">Active: Screen-use silence (%1$d min off delay) • Schedule: %2$s</string>
+    <string name="status_schedule_only_format">Quiet schedule active (%1$s)</string>
+    <string name="status_inactive">Inactive: Grant permissions and enable a mode above.</string>
+    <string name="status_schedule_off">Off</string>
+
     <string name="notification_channel_name">Screen Monitor</string>
     <string name="notification_channel_desc">Keeps auto-silence active in the background</string>
-    <string name="notification_running">Monitoring screen state (10-min off delay)</string>
+    <string name="notification_running_format">Monitoring screen state (%1$d-min off delay)</string>
 </resources>

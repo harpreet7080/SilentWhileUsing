@@ -39,11 +39,10 @@ class ScreenMonitorService : Service() {
             when (intent?.action) {
                 Intent.ACTION_SCREEN_ON,
                 Intent.ACTION_USER_PRESENT -> {
-                    SilenceManager.silencePhone(context)
+                    SilenceManager.onScreenActive(context)
                 }
                 Intent.ACTION_SCREEN_OFF -> {
-                    SilenceManager.silencePhone(context)
-                    SilenceManager.scheduleRestoreAfterDelay(context)
+                    SilenceManager.onScreenOff(context)
                 }
             }
         }
@@ -67,10 +66,9 @@ class ScreenMonitorService : Service() {
 
         val powerManager = getSystemService(Context.POWER_SERVICE) as PowerManager
         if (powerManager.isInteractive) {
-            SilenceManager.silencePhone(this)
+            SilenceManager.onScreenActive(this)
         } else {
-            SilenceManager.silencePhone(this)
-            SilenceManager.scheduleRestoreAfterDelay(this)
+            SilenceManager.onScreenOff(this)
         }
     }
 
@@ -80,7 +78,8 @@ class ScreenMonitorService : Service() {
 
     override fun onDestroy() {
         unregisterReceiver(screenReceiver)
-        SilenceManager.restoreRinger(this)
+        SilenceManager.cancelRestoreAlarm(this)
+        SilenceManager.evaluateAndApplyState(this)
         super.onDestroy()
     }
 
@@ -109,10 +108,11 @@ class ScreenMonitorService : Service() {
             PendingIntent.FLAG_IMMUTABLE
         )
 
+        val delayMin = SilenceManager.getDelayMinutes(this)
         return NotificationCompat.Builder(this, CHANNEL_ID)
             .setSmallIcon(android.R.drawable.ic_lock_silent_mode)
             .setContentTitle(getString(R.string.app_name))
-            .setContentText(getString(R.string.notification_running))
+            .setContentText(getString(R.string.notification_running_format, delayMin))
             .setContentIntent(openAppIntent)
             .setOngoing(true)
             .setPriority(NotificationCompat.PRIORITY_LOW)
