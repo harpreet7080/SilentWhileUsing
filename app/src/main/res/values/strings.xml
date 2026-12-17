@@ -1,0 +1,15 @@
+<resources>
+    <string name="app_name">Silent While Using</string>
+    <string name="subtitle">Keeps your phone completely silent while the screen is on, and for 10 minutes after turning the screen off.</string>
+    <string name="dnd_permission_label">Do Not Disturb Access</string>
+    <string name="alarm_permission_label">Exact 10-Minute Timer Access</string>
+    <string name="grant_button">Grant</string>
+    <string name="granted_text">Granted</string>
+    <string name="missing_text">Required</string>
+    <string name="toggle_service">Enable Auto-Silence</string>
+    <string name="status_active">Active: Silent while using, rings 10 min after screen off.</string>
+    <string name="status_inactive">Inactive: Grant permissions and enable to start.</string>
+    <string name="notification_channel_name">Screen Monitor</string>
+    <string name="notification_channel_desc">Keeps auto-silence active in the background</string>
+    <string name="notification_running">Monitoring screen state (10-min off delay)</string>
+</resources>
